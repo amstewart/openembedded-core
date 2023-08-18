@@ -1486,7 +1486,7 @@ python do_recipe_qa() {
     def test_missing_maintainer(d):
         fn = d.getVar("FILE")
         pn = d.getVar("PN")
-        if pn.endswith("-native") or pn.startswith("nativesdk-") or "packagegroup-" in pn or "core-image-ptest-" in pn:
+        if pn.endswith("-native") or pn.startswith("nativesdk-") or "packagegroup-" in pn or "packagefeed-" in pn or "core-image-ptest-" in pn:
             return
         if not d.getVar('RECIPE_MAINTAINER'):
             oe.qa.handle_error("missing-maintainer", "Recipe {} in {} does not have an assigned maintainer. Please add an entry into meta/conf/distro/include/maintainers.inc.".format(pn, fn), d)
